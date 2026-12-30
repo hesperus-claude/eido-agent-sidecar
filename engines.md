@@ -14,6 +14,14 @@ generic — text on stdin, wav on stdout.
     pip install piper-tts
     ./eido-agent-voice --engine "piper --model en_US-lessac-medium.onnx"
 
+## macOS `say` — no install, ships with the OS
+    chmod +x say-engine.sh
+    ./eido-agent-voice --engine ./say-engine.sh
+
+`say` cannot write to /dev/stdout (AVAudioFile refuses a pipe, error -54), so
+say-engine.sh renders to a temp file and relays it: 16-bit mono @ 22.05 kHz,
+what `wav_to_pcm` requires.
+
 ## Anything else
 Any command reading text on stdin and writing RIFF/WAV to stdout:
     ./eido-agent-voice --engine "my-model-server-client --wav -"
